@@ -1,6 +1,9 @@
 import { Analytics } from '@vercel/analytics/next'
 import type { Metadata, Viewport } from 'next'
 import './globals.css'
+import { cookies } from 'next/headers'
+import { LanguageProvider } from '@/components/language-provider'
+import type { Language } from '@/lib/translations'
 
 const siteTitle = 'UAB Ruedus | Agricultural Wholesale in Vilnius'
 const siteDescription =
@@ -64,18 +67,20 @@ export const metadata: Metadata = {
 
 export const viewport: Viewport = {
   colorScheme: 'light',
-  themeColor: '#f4f1e8',
+  themeColor: '#f5f3ec',
 }
 
-export default function RootLayout({
+export default async function RootLayout({
   children,
 }: Readonly<{
   children: React.ReactNode
 }>) {
+  const savedLanguage = (await cookies()).get('ruedus-language')?.value
+  const initialLanguage: Language = savedLanguage === 'ru' || savedLanguage === 'lt' ? savedLanguage : 'en'
   return (
-    <html lang="en" className="bg-background">
+    <html lang={initialLanguage} className="bg-background">
       <body className="antialiased">
-        {children}
+        <LanguageProvider initialLanguage={initialLanguage}>{children}</LanguageProvider>
         {process.env.NODE_ENV === 'production' && <Analytics />}
       </body>
     </html>
