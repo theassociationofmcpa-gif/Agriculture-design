@@ -19,14 +19,21 @@ function addLoadedImage(loadedImages: ReadonlySet<string>, src: string) {
 export function CatalogueSection() {
   const { t, language } = useLanguage()
   const copy = siteCopy[language]
-  const [activeProduct, setActiveProduct] = useState(0)
+  const [activeProduct, setActiveProduct] = useState<number | null>(null)
   const [imageIndexes, setImageIndexes] = useState([0, 0])
   const [loadedImages, setLoadedImages] = useState<ReadonlySet<string>>(() => new Set())
   const lightboxRef = useRef<HTMLDialogElement>(null)
-  const product = copy.products[activeProduct]!
-  const gallery = productImages[activeProduct]!
-  const activeImage = imageIndexes[activeProduct]!
-  const image = t.catalogue.products[activeProduct]!.images[activeImage]!
+  const productIndex = activeProduct ?? 0
+  const product = copy.products[productIndex]!
+  const gallery = productImages[productIndex]!
+  const activeImage = imageIndexes[productIndex]!
+  const image = t.catalogue.products[productIndex]!.images[activeImage]!
+
+  useEffect(() => {
+    if (activeProduct !== null && lightboxRef.current && !lightboxRef.current.open) {
+      lightboxRef.current.showModal()
+    }
+  }, [activeProduct])
 
   useEffect(() => {
     const preloaders = productImages.flat().map((src) => {
@@ -64,7 +71,6 @@ export function CatalogueSection() {
 
   function openLightbox(index: number) {
     setActiveProduct(index)
-    lightboxRef.current?.showModal()
   }
 
   return (
@@ -101,13 +107,13 @@ export function CatalogueSection() {
                 <h3 className="text-[clamp(1.35rem,2vw,1.7rem)] font-semibold leading-tight tracking-[-0.04em] text-forest">{item.name}</h3>
                 <p className="mt-3 text-sm leading-[1.6] text-muted-foreground">{item.description}</p>
                 <dl className="mb-6 mt-5 text-[13px] leading-relaxed">{specs.map(([label, value]) => <div key={label} className="grid grid-cols-[minmax(0,0.8fr)_minmax(0,1.4fr)] gap-3 border-t border-forest/10 py-2.5"><dt className="text-muted-foreground">{label}</dt><dd className="font-medium text-forest">{value}</dd></div>)}</dl>
-                <Link href="/contact" className="mt-auto flex min-h-12 items-center justify-between gap-4 rounded-full bg-forest px-5 py-4 text-sm font-semibold text-cream transition-colors hover:bg-olive focus-visible:outline-2 focus-visible:outline-offset-2 focus-visible:outline-forest">{copy.quote}<ArrowUpRight size={17} className="shrink-0" aria-hidden="true" /></Link>
+                <Link href="/contact" prefetch className="mt-auto flex min-h-12 items-center justify-between gap-4 rounded-full bg-forest px-5 py-4 text-sm font-semibold text-cream transition-colors hover:bg-olive focus-visible:outline-2 focus-visible:outline-offset-2 focus-visible:outline-forest">{copy.quote}<ArrowUpRight size={17} className="shrink-0" aria-hidden="true" /></Link>
               </div>
             </article>
           })}
         </div>
       </div>
-      <dialog ref={lightboxRef} aria-label={`${product.name}: ${t.catalogue.openImage}`} className="m-auto h-[100dvh] max-h-none w-full max-w-none bg-[#0b1a14] p-0 text-cream backdrop:bg-black/90" onClick={(event) => { if (event.target === event.currentTarget) lightboxRef.current?.close() }} onKeyDown={(event) => { if (event.key === "ArrowRight") { event.preventDefault(); changeImage(activeProduct, 1) } if (event.key === "ArrowLeft") { event.preventDefault(); changeImage(activeProduct, -1) } }}>
+      {activeProduct !== null && <dialog ref={lightboxRef} aria-label={`${product.name}: ${t.catalogue.openImage}`} className="m-auto h-[100dvh] max-h-none w-full max-w-none bg-[#0b1a14] p-0 text-cream backdrop:bg-black/90" onClose={() => setActiveProduct(null)} onClick={(event) => { if (event.target === event.currentTarget) lightboxRef.current?.close() }} onKeyDown={(event) => { if (event.key === "ArrowRight") { event.preventDefault(); changeImage(activeProduct, 1) } if (event.key === "ArrowLeft") { event.preventDefault(); changeImage(activeProduct, -1) } }}>
         <div className="flex h-full flex-col">
           <div className="flex items-center justify-between gap-4 px-5 py-4 md:px-9 md:py-6"><span aria-live="polite" className="text-[11px] uppercase tracking-[0.16em] text-white/70">{activeImage + 1} / {gallery.length} · {image.label}</span><button type="button" onClick={() => lightboxRef.current?.close()} aria-label={t.catalogue.closeImage} className="grid size-10 shrink-0 place-items-center rounded-full border border-white/25 hover:bg-white/10"><X size={18} aria-hidden="true" /></button></div>
           <div className="relative flex min-h-0 flex-1 items-center justify-center px-12 pb-4 md:px-20 md:pb-8">
@@ -123,7 +129,7 @@ export function CatalogueSection() {
           </div>
           {gallery.length > 1 && <div className="mx-auto mb-6 flex gap-3 px-5">{gallery.map((url, index) => <button type="button" key={url} onClick={() => selectImage(activeProduct, index)} aria-label={`${t.catalogue.view} ${t.catalogue.products[activeProduct]!.images[index]!.label}`} aria-pressed={index === activeImage} className={`relative size-12 overflow-hidden rounded-md border md:size-14 ${index === activeImage ? "border-lime opacity-100" : "border-white/20 opacity-60 hover:opacity-100"}`}><Image src={url} alt="" fill sizes="56px" className="object-cover" /></button>)}</div>}
         </div>
-      </dialog>
+      </dialog>}
     </section>
   )
 }
