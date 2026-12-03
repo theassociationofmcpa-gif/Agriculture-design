@@ -28,9 +28,9 @@ export function SiteNav({ light = false }: { light?: boolean }) {
   return (
     <nav className={`relative border-b py-4 md:py-[26px] ${light ? "border-forest/25 text-forest" : "border-white/25 text-cream"}`} aria-label={t.nav.main}>
       <div className="flex items-center justify-between gap-4">
-        <a className="text-xl font-bold tracking-[-0.07em] no-underline md:text-[23px]" href="/">Ruedus</a>
+        <Link className="text-xl font-bold tracking-[-0.07em] no-underline md:text-[23px]" href="/" prefetch>Ruedus</Link>
         <div className="hidden items-center gap-6 md:flex lg:gap-9">
-          {light ? <a href="/" className="flex items-center gap-2 text-xs no-underline"><ArrowLeft size={15} />{t.nav.back}</a> : links.map((link) => <Link key={link.href} href={link.href} onClick={scrollToSection} className="text-[13px] no-underline">{link.label}</Link>)}
+          {light ? <Link href="/" prefetch className="flex items-center gap-2 text-xs no-underline"><ArrowLeft size={15} />{t.nav.back}</Link> : links.map((link) => <Link key={link.href} href={link.href} prefetch onClick={scrollToSection} className="text-[13px] no-underline">{link.label}</Link>)}
           <LanguageSwitcher />
         </div>
         <button type="button" className="relative grid size-10 place-items-center md:hidden" onClick={() => setOpen(!open)} aria-expanded={open} aria-controls="mobile-navigation" aria-label={open ? t.nav.close : t.nav.menu}>
@@ -40,8 +40,7 @@ export function SiteNav({ light = false }: { light?: boolean }) {
       </div>
       <div id="mobile-navigation" inert={!open} aria-hidden={!open} className={`grid transition-[grid-template-rows,opacity] duration-300 ease-in-out motion-reduce:transition-none md:hidden ${open ? "grid-rows-[1fr] opacity-100" : "grid-rows-[0fr] opacity-0"}`}>
         <div className="overflow-hidden"><div className={`flex flex-col gap-5 pb-3 pt-6 transition-transform duration-300 motion-reduce:transition-none ${open ? "translate-y-0" : "-translate-y-3"}`}>
-          {light && <a href="/" onClick={() => setOpen(false)} className="flex items-center gap-2 text-sm no-underline"><ArrowLeft size={15} />{t.nav.back}</a>}
-          {links.map((link) => <Link key={link.href} href={link.href} onClick={(event) => { scrollToSection(event); setOpen(false) }} className="text-sm no-underline">{link.label}</Link>)}
+          {light ? <Link href="/" prefetch onClick={() => setOpen(false)} className="flex items-center gap-2 text-sm no-underline"><ArrowLeft size={15} />{t.nav.back}</Link> : links.map((link) => <Link key={link.href} href={link.href} prefetch onClick={(event) => { scrollToSection(event); setOpen(false) }} className="text-sm no-underline">{link.label}</Link>)}
           <LanguageSwitcher onSelect={() => setOpen(false)} />
         </div></div>
       </div>
