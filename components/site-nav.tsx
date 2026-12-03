@@ -5,7 +5,7 @@ import Link from "next/link"
 import { ArrowLeft, Menu, X } from "lucide-react"
 import { useLanguage } from "@/components/language-provider"
 import type { Language } from "@/lib/translations"
-import { scrollToSection } from "@/lib/scroll-to-section"
+import { scrollToHome, scrollToSection } from "@/lib/scroll-to-section"
 
 const languages: Language[] = ["en", "ru", "lt"]
 
@@ -28,7 +28,7 @@ export function SiteNav({ light = false }: { light?: boolean }) {
   return (
     <nav className={`relative border-b py-4 md:py-[26px] ${light ? "border-forest/25 text-forest" : "border-white/25 text-cream"}`} aria-label={t.nav.main}>
       <div className="flex items-center justify-between gap-4">
-        <Link className="text-xl font-bold tracking-[-0.07em] no-underline md:text-[23px]" href="/" prefetch>Ruedus</Link>
+        <Link className="text-xl font-bold tracking-[-0.07em] no-underline md:text-[23px]" href="/" prefetch onClick={(event) => { scrollToHome(event); setOpen(false) }}>Ruedus</Link>
         <div className="hidden items-center gap-6 md:flex lg:gap-9">
           {light ? <Link href="/" prefetch className="flex items-center gap-2 text-xs no-underline"><ArrowLeft size={15} />{t.nav.back}</Link> : links.map((link) => <Link key={link.href} href={link.href} prefetch onClick={scrollToSection} className="text-[13px] no-underline">{link.label}</Link>)}
           <LanguageSwitcher />
