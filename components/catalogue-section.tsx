@@ -86,7 +86,7 @@ export function CatalogueSection() {
                 <button type="button" onClick={() => openLightbox(index)} aria-label={`${t.catalogue.openImage}: ${item.name}`} className="group absolute inset-0 w-full focus-visible:outline-2 focus-visible:outline-offset-[-4px] focus-visible:outline-forest">
                   {images.map((url, imageIndex) => {
                     const isShown = imageIndex === current && isImageLoaded(url)
-                    return <Image key={url} src={url} alt={imageCopy[imageIndex]!.alt} fill sizes="(min-width: 768px) 50vw, 100vw" loading="eager" decoding="async" aria-hidden={imageIndex !== current} onLoad={() => markImageLoaded(url)} onError={() => markImageLoaded(url)} className={`object-cover transition-all duration-500 ease-out ${isShown ? "opacity-100 scale-100 group-hover:scale-[1.03]" : "opacity-0 scale-[1.02]"}`} />
+                    return <Image key={url} src={url} alt={imageCopy[imageIndex]!.alt} fill sizes="(min-width: 768px) 50vw, 100vw" loading="eager" decoding="async" aria-hidden={imageIndex !== current} onLoad={() => markImageLoaded(url)} onError={() => markImageLoaded(url)} className={`object-cover transition-all duration-300 ease-[cubic-bezier(0.22,1,0.36,1)] motion-reduce:transition-none ${isShown ? "opacity-100 scale-100 group-hover:scale-[1.02]" : "opacity-0 scale-[1.01]"}`} />
                   })}
                   {!isImageLoaded(images[current]!) && <span className="absolute inset-0 grid place-items-center"><Loader2 size={28} className="animate-spin text-forest" aria-hidden="true" /></span>}
                   <span className="absolute bottom-3 right-3 grid size-10 place-items-center rounded-full bg-forest/80 text-cream"><Expand size={16} aria-hidden="true" /></span>
@@ -115,7 +115,7 @@ export function CatalogueSection() {
             <div className="relative h-full w-full max-w-6xl">
               {gallery.map((url, index) => {
                 const isShown = index === activeImage && isImageLoaded(url)
-                return <Image key={url} src={url} alt={t.catalogue.products[activeProduct]!.images[index]!.alt} fill sizes="100vw" quality={90} loading="eager" decoding="async" aria-hidden={index !== activeImage} onLoad={() => markImageLoaded(url)} onError={() => markImageLoaded(url)} className={`object-contain transition-all duration-500 ease-out ${isShown ? "opacity-100 scale-100" : "opacity-0 scale-[1.02]"}`} />
+                return <Image key={url} src={url} alt={t.catalogue.products[activeProduct]!.images[index]!.alt} fill sizes="100vw" quality={90} loading="eager" decoding="async" aria-hidden={index !== activeImage} onLoad={() => markImageLoaded(url)} onError={() => markImageLoaded(url)} className={`object-contain transition-all duration-300 ease-[cubic-bezier(0.22,1,0.36,1)] motion-reduce:transition-none ${isShown ? "opacity-100 scale-100" : "opacity-0 scale-[1.01]"}`} />
               })}
               {!isImageLoaded(gallery[activeImage]!) && <span className="absolute inset-0 grid place-items-center"><Loader2 size={32} className="animate-spin text-cream/80" aria-hidden="true" /></span>}
             </div>
