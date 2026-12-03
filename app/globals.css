@@ -107,24 +107,25 @@
 }
 
 @keyframes pageFadeUp {
-  from { opacity: 0.35; transform: translateY(6px); }
+  from { opacity: 0.88; transform: translateY(4px); }
   to { opacity: 1; transform: translateY(0); }
 }
 
-.page-enter {
-  animation: pageFadeUp 0.20s cubic-bezier(0.22, 1, 0.36, 1) backwards;
+.page-enter :is(h1, h2, h3, p):not(.page-enter-delay-1) {
+  animation: pageFadeUp 0.22s cubic-bezier(0.22, 1, 0.36, 1) backwards;
 }
 
 .page-enter-delay-1 {
-  animation: pageFadeUp 0.20s cubic-bezier(0.22, 1, 0.36, 1) 0.06s backwards;
+  animation: pageFadeUp 0.22s cubic-bezier(0.22, 1, 0.36, 1) 0.06s backwards;
 }
 
 .page-enter-delay-2 {
-  animation: pageFadeUp 0.20s cubic-bezier(0.22, 1, 0.36, 1) 0.12s backwards;
+  animation: pageFadeUp 0.22s cubic-bezier(0.22, 1, 0.36, 1) 0.12s backwards;
 }
 
 @media (prefers-reduced-motion: reduce) {
   .page-enter,
+  .page-enter :is(h1, h2, h3, p),
   .page-enter-delay-1,
   .page-enter-delay-2 {
     animation: none;
@@ -134,6 +135,10 @@
 @layer base {
   * {
     @apply border-border outline-ring/50;
+  }
+  html,
+  body {
+    background-color: var(--background);
   }
   body {
     @apply bg-background text-foreground font-sans;
