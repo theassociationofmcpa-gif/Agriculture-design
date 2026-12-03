@@ -54,7 +54,7 @@
 
 :root {
   color-scheme: light;
-  --background: oklch(0.96 0.012 95);
+  --background: #f5f3ec;
   --foreground: oklch(0.24 0.035 155);
   --card: oklch(1 0 0);
   --card-foreground: oklch(0.24 0.035 155);
@@ -89,12 +89,46 @@
 
   /* Ruedus brand tokens */
   --forest: oklch(0.24 0.035 155);
-  --cream: oklch(0.96 0.012 95);
+  --cream: #f5f3ec;
   --olive: oklch(0.5 0.08 145);
   --lime: oklch(0.82 0.13 118);
   --line: oklch(0.86 0.015 95);
   --font-body: Arial, Helvetica, sans-serif;
   --font-display: Arial, Helvetica, sans-serif;
+}
+
+@keyframes catalogue-image-in {
+  from { opacity: 0; }
+  to { opacity: 1; }
+}
+
+@media (prefers-reduced-motion: no-preference) {
+  .catalogue-image { animation: catalogue-image-in 400ms ease-out; }
+}
+
+@keyframes pageFadeUp {
+  from { opacity: 0; transform: translateY(8px); }
+  to { opacity: 1; transform: translateY(0); }
+}
+
+.page-enter {
+  animation: pageFadeUp 0.28s cubic-bezier(0.22, 1, 0.36, 1) backwards;
+}
+
+.page-enter-delay-1 {
+  animation: pageFadeUp 0.28s cubic-bezier(0.22, 1, 0.36, 1) 0.06s backwards;
+}
+
+.page-enter-delay-2 {
+  animation: pageFadeUp 0.28s cubic-bezier(0.22, 1, 0.36, 1) 0.12s backwards;
+}
+
+@media (prefers-reduced-motion: reduce) {
+  .page-enter,
+  .page-enter-delay-1,
+  .page-enter-delay-2 {
+    animation: none;
+  }
 }
 
 @layer base {
@@ -103,9 +137,6 @@
   }
   body {
     @apply bg-background text-foreground font-sans;
-  }
-  html {
-    scroll-behavior: smooth;
   }
   ::selection {
     background: var(--lime);
